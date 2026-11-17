@@ -261,7 +261,7 @@ void zb_zcl_send_command_short_schedule(zb_bufid_t buffer,
                                              zb_uint16_t addr, zb_uint8_t dst_addr_mode,
                                              zb_uint8_t dst_ep, zb_uint8_t ep,
                                              zb_uint16_t prof_id, zb_uint16_t cluster_id,
-                                             zb_callback_t cb, zb_uint16_t delay);
+                                             zb_callback_t cb, zb_time_t delay);
 
 /** @internal @brief Send ZCL request command with delay (ms)
 

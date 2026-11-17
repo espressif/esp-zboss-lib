@@ -133,3 +133,6 @@
 
 /* Enable APS Fragmentation */
 #define APS_FRAGMENTATION
+
+/* Enable default node power descriptor */
+#define ZB_SET_DEFAULT_POWER_DESCRIPTOR
