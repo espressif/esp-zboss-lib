@@ -9,7 +9,7 @@ include:
   - cd $CI_PROJECT_DIR/esp-zigbee-sdk
   - pip install -r tools/ci/requirements-build.txt
 
-.build_non_pytest_example_template:
+.build_non_pytest_template_sdk_example:
   stage: build
   image: ${CI_DOCKER_REGISTRY}/esp-env-${DOCKER_ENV_VERSION}
   before_script:
@@ -30,7 +30,7 @@ include:
   tags:
     - build
 
-.build_pytest_example_template:
+.build_pytest_template_sdk_example:
   stage: build
   image: ${CI_DOCKER_REGISTRY}/esp-env-${DOCKER_ENV_VERSION}
   before_script:
@@ -52,11 +52,12 @@ include:
     when: always
     expire_in: 3 days
   script:
+    - update_gateway_wifi_config $CI_PROJECT_DIR/esp-zigbee-sdk/examples/esp_zigbee_gateway
     - python tools/ci/build_apps.py ./examples --pytest --ignore_warning
   tags:
     - build
 
-.build_pytest_gateway_template:
+.build_pytest_gateway_template_sdk_example:
   stage: build
   image: ${CI_DOCKER_REGISTRY}/esp-env-${DOCKER_ENV_VERSION}
   before_script:
@@ -78,12 +79,12 @@ include:
     when: always
     expire_in: 3 days
   script:
-    - python tools/ci/build_apps.py ./examples --rcp_gateway --ignore_warning
-    - build_rcp_gateway
+    - build_example ${CI_PROJECT_DIR}/esp-zigbee-sdk/examples/esp_zigbee_all_device_types_app esp32h2
+    - build_rcp_gateway ${CI_PROJECT_DIR}/esp-zigbee-sdk/examples/esp_zigbee_gateway true
   tags:
     - build
 
-.pytest_template:
+.pytest_template_sdk_example:
   stage: target_test
   image: ${CI_DOCKER_REGISTRY}/target-test-env-${DOCKER_ENV_VERSION}
   artifacts:

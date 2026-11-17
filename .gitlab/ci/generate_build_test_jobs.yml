@@ -13,7 +13,18 @@ generate_child_pipeline:
   tags:
     - build
   script:
-    - python3 $CI_PROJECT_DIR/esp-zigbee-sdk/tools/ci/dynamic_pipelines/generate_child_pipeline.py -p $CI_PROJECT_DIR -t .gitlab/ci/templates.yml -i ${DEFAULT_IDF_VERSION} -d ${DEFAULT_BUILD_DOCKER_ENV}
+    - |
+      python3 $CI_PROJECT_DIR/esp-zigbee-sdk/tools/ci/dynamic_pipelines/generate_child_pipeline.py \
+        --result child_pipeline_default.yml \
+        --idf_version v5.5.1 \
+        --chips esp32h2 esp32c6 esp32s3 \
+        --job_templates build_pytest_template_sdk_example build_non_pytest_template_sdk_example build_pytest_gateway_template_sdk_example pytest_template_sdk_example
+    - |
+      python3 $CI_PROJECT_DIR/esp-zigbee-sdk/tools/ci/dynamic_pipelines/generate_child_pipeline.py \
+        --result child_pipeline_lts.yml \
+        --idf_version v5.1.6 v5.2.5 v5.3.4 v5.4.2 \
+        --chips esp32h2 esp32c6 esp32s3 \
+        --job_templates build_pytest_template_sdk_example build_non_pytest_template_sdk_example build_pytest_gateway_template_sdk_example pytest_template_sdk_example
 
 build_and_test_pipeline_default:
   stage: build
