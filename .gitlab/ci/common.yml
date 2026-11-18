@@ -4,5 +4,5 @@ stages:
   - target_test
 
 variables:
-    DEFAULT_IDF_VERSION: "v5.3.2"
-    DEFAULT_BUILD_DOCKER_ENV: "v5.3:1"
+    DEFAULT_IDF_VERSION: "v5.5.1"
+    DEFAULT_BUILD_DOCKER_ENV: "v5.5:3"
